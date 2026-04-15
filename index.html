@@ -1,0 +1,1116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>&#9733; 90s LYRIC DISPLAY &#9733;</title>
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Creepster&display=swap" rel="stylesheet">
+<style>
+/* ============ RESET & BASE ============ */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { height: 100%; overflow-x: hidden; }
+body {
+  background: #0a0a1a;
+  color: #ccc;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 14px;
+}
+
+/* ============ STARFIELD ============ */
+#stars {
+  position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+  pointer-events: none; z-index: 0;
+}
+.star {
+  position: absolute;
+  background: #fff;
+  border-radius: 50%;
+  animation: twinkle 3s ease-in-out infinite alternate;
+}
+@keyframes twinkle {
+  0% { opacity: 0.15; }
+  100% { opacity: 1; }
+}
+
+/* ============ 90s UI COMPONENTS ============ */
+.btn-90s {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 9px;
+  padding: 8px 14px;
+  background: #c0c0c0;
+  color: #000;
+  border: 3px outset #c0c0c0;
+  cursor: pointer;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.btn-90s:hover { background: #d4d4d4; }
+.btn-90s:active { border-style: inset; }
+
+.panel-inset {
+  border: 2px inset #808080;
+  background: rgba(0, 0, 20, 0.6);
+}
+
+select.s90 {
+  background: #1a1a2e;
+  color: #ccc;
+  border: 2px inset #808080;
+  padding: 3px 6px;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+input[type="range"] {
+  accent-color: #ff00ff;
+  cursor: pointer;
+}
+
+.hidden { display: none !important; }
+
+/* ============ FONT ANIMATION KEYFRAMES ============ */
+
+/* -- Fire -- */
+@keyframes fire-flicker {
+  0%   { background-position: 50% 80%; filter: drop-shadow(0 0 8px #ff4400) drop-shadow(0 -2px 15px rgba(255,68,0,0.5)) brightness(1); }
+  50%  { background-position: 50% 50%; filter: drop-shadow(0 -5px 18px #ff6600) drop-shadow(0 -8px 25px rgba(255,100,0,0.6)) brightness(1.2); }
+  100% { background-position: 50% 65%; filter: drop-shadow(0 0 12px #ff4400) drop-shadow(0 -3px 20px rgba(255,68,0,0.4)) brightness(1.1); }
+}
+
+/* -- Electric -- */
+@keyframes electric-buzz {
+  0%, 18%, 22%, 25%, 53%, 57%, 100% {
+    text-shadow: 0 0 7px #0ff, 0 0 10px #0ff, 0 0 21px #0ff, 0 0 42px #a855f7, 0 0 82px #a855f7, 0 0 92px #a855f7;
+    opacity: 1;
+  }
+  20%, 24%, 55% {
+    text-shadow: none;
+    opacity: 0.85;
+  }
+}
+
+/* -- Rainbow -- */
+@keyframes rainbow-flow {
+  0%   { background-position: 0% 50%; }
+  100% { background-position: 200% 50%; }
+}
+
+/* -- Chrome -- */
+@keyframes chrome-sweep {
+  0%   { background-position: 200% 50%; }
+  100% { background-position: -200% 50%; }
+}
+
+/* -- Vortex -- */
+@keyframes vortex-spin {
+  0%   { filter: hue-rotate(0deg);   transform: scale(1) skewX(0deg); }
+  25%  { transform: scale(1.06) skewX(-3deg); }
+  50%  { filter: hue-rotate(180deg); transform: scale(1) skewX(0deg); }
+  75%  { transform: scale(1.06) skewX(3deg); }
+  100% { filter: hue-rotate(360deg); transform: scale(1) skewX(0deg); }
+}
+
+/* -- Glitch -- */
+@keyframes glitch-skew {
+  0%   { transform: skew(0deg); }
+  10%  { transform: skew(-1deg); }
+  20%  { transform: skew(0.6deg); }
+  30%  { transform: skew(-0.4deg); }
+  40%  { transform: skew(0.9deg); }
+  50%  { transform: skew(-0.2deg); }
+  60%  { transform: skew(0.5deg); }
+  70%  { transform: skew(-0.7deg); }
+  80%  { transform: skew(0.2deg); }
+  90%  { transform: skew(-0.5deg); }
+  100% { transform: skew(0deg); }
+}
+@keyframes glitch-top {
+  0%   { clip-path: inset(0 0 80% 0);  transform: translate(-3px, -1px); }
+  20%  { clip-path: inset(15% 0 55% 0); transform: translate(3px, 0); }
+  40%  { clip-path: inset(40% 0 35% 0); transform: translate(-2px, 1px); }
+  60%  { clip-path: inset(5% 0 70% 0);  transform: translate(2px, -1px); }
+  80%  { clip-path: inset(25% 0 50% 0); transform: translate(-3px, 0); }
+  100% { clip-path: inset(0 0 80% 0);   transform: translate(-3px, -1px); }
+}
+@keyframes glitch-bottom {
+  0%   { clip-path: inset(80% 0 0 0);  transform: translate(3px, 1px); }
+  20%  { clip-path: inset(55% 0 5% 0); transform: translate(-2px, 0); }
+  40%  { clip-path: inset(70% 0 0 0);  transform: translate(2px, -1px); }
+  60%  { clip-path: inset(45% 0 10% 0); transform: translate(-3px, 1px); }
+  80%  { clip-path: inset(60% 0 5% 0); transform: translate(3px, 0); }
+  100% { clip-path: inset(80% 0 0 0);  transform: translate(3px, 1px); }
+}
+
+/* -- Stardust -- */
+@keyframes stardust-shimmer {
+  0%, 100% { text-shadow: 0 0 5px #fff, 0 0 10px #ffd700, 0 0 20px #ffd700, 0 0 35px #ffd700, -4px -4px 8px rgba(255,255,255,0.3), 5px 3px 8px rgba(255,215,0,0.2); }
+  25%  { text-shadow: 0 0 12px #fff, 0 0 22px #ffd700, 0 0 40px #ffd700, 0 0 55px #ffd700, -8px -6px 14px rgba(255,255,255,0.5), 7px 5px 12px rgba(255,215,0,0.1); }
+  50%  { text-shadow: 0 0 3px #fff, 0 0 7px #ffd700, 0 0 14px #ffd700, 0 0 22px #ffd700, -2px -2px 6px rgba(255,255,255,0.1), 4px 2px 6px rgba(255,215,0,0.4); }
+  75%  { text-shadow: 0 0 9px #fff, 0 0 16px #ffd700, 0 0 30px #ffd700, 0 0 45px #ffd700, -6px -5px 10px rgba(255,255,255,0.4), 6px 4px 10px rgba(255,215,0,0.3); }
+}
+
+/* -- Dripping -- */
+@keyframes drip-flow {
+  0%, 100% {
+    text-shadow: 0 0 7px #ff0000, 0 0 14px #ff0000, 0 5px 4px #4a0000, 0 8px 6px rgba(74,0,0,0.6);
+    transform: scaleY(1);
+  }
+  50% {
+    text-shadow: 0 0 12px #ff0000, 0 0 24px #ff0000, 0 12px 6px #4a0000, 0 22px 10px rgba(74,0,0,0.45), 0 32px 14px rgba(74,0,0,0.25), 0 42px 18px rgba(74,0,0,0.1);
+    transform: scaleY(1.02);
+  }
+}
+
+/* ============ FONT STYLE CLASSES ============ */
+
+.font-fire {
+  font-family: Impact, 'Arial Black', sans-serif;
+  background: linear-gradient(0deg, #ff0000 0%, #ff4400 15%, #ff8800 35%, #ffcc00 55%, #ffff00 75%, #ffffff 100%);
+  background-size: 100% 300%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+  animation: fire-flicker 0.8s ease-in-out infinite alternate;
+}
+
+.font-electric {
+  font-family: 'Arial Black', Arial, sans-serif;
+  color: #00ffff;
+  animation: electric-buzz 1.5s infinite;
+}
+
+.font-rainbow {
+  font-family: Impact, 'Arial Black', sans-serif;
+  background: linear-gradient(90deg, #ff0000, #ff8800, #ffff00, #00ff00, #0088ff, #8800ff, #ff0000);
+  background-size: 200% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+  animation: rainbow-flow 3s linear infinite;
+}
+
+.font-chrome {
+  font-family: 'Arial Black', Arial, sans-serif;
+  background: linear-gradient(90deg, #555 0%, #888 8%, #ccc 16%, #fff 24%, #ccc 32%, #888 40%, #555 48%, #888 56%, #ccc 64%, #fff 72%, #ccc 80%, #888 88%, #555 100%);
+  background-size: 250% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+  animation: chrome-sweep 3s linear infinite;
+}
+
+.font-vortex {
+  font-family: Impact, 'Arial Black', sans-serif;
+  background: linear-gradient(135deg, #ff00ff, #00ffff, #ff00ff, #00ffff);
+  background-size: 300% 300%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+  animation: vortex-spin 4s linear infinite;
+}
+
+.font-glitch {
+  font-family: 'Courier New', Courier, monospace;
+  color: #fff;
+  position: relative;
+  display: inline-block;
+  animation: glitch-skew 0.6s infinite linear alternate-reverse;
+}
+.font-glitch::before,
+.font-glitch::after {
+  content: attr(data-text);
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  pointer-events: none;
+}
+.font-glitch::before {
+  color: #ff003c;
+  animation: glitch-top 0.4s infinite linear alternate-reverse;
+}
+.font-glitch::after {
+  color: #00e4ff;
+  animation: glitch-bottom 0.4s infinite linear alternate-reverse;
+}
+
+.font-stardust {
+  font-family: Georgia, 'Times New Roman', serif;
+  color: #ffd700;
+  animation: stardust-shimmer 2.5s ease-in-out infinite;
+}
+
+.font-dripping {
+  font-family: 'Creepster', Impact, cursive;
+  color: #8b0000;
+  animation: drip-flow 3s ease-in-out infinite;
+}
+
+/* ============ HEADER ============ */
+header {
+  position: relative; z-index: 2;
+  text-align: center;
+  padding: 12px 20px 6px;
+  border-bottom: 2px solid #333;
+  background: linear-gradient(180deg, rgba(20,0,40,0.9), rgba(10,10,26,0.95));
+}
+header h1 {
+  font-family: 'Press Start 2P', monospace;
+  font-size: clamp(12px, 2.5vw, 20px);
+  background: linear-gradient(90deg, #ff00ff, #00ffff, #ffff00, #ff00ff);
+  background-size: 300% 100%;
+  -webkit-background-clip: text; background-clip: text;
+  -webkit-text-fill-color: transparent; color: transparent;
+  animation: rainbow-flow 4s linear infinite;
+  margin-bottom: 4px;
+}
+header marquee {
+  font-family: 'Comic Sans MS', 'Press Start 2P', cursive;
+  font-size: 10px;
+  color: #ffff00;
+}
+
+/* ============ EDIT MODE ============ */
+#edit-mode {
+  position: relative; z-index: 1;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+.main-panel {
+  flex: 1;
+  display: flex;
+  gap: 0;
+}
+
+/* Left Panel */
+.left-panel {
+  width: 50%;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  border-right: 2px solid #333;
+  overflow-y: auto;
+}
+.left-panel h2 {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 11px;
+  color: #00ffff;
+}
+#lyrics-input {
+  width: 100%; min-height: 120px;
+  resize: vertical;
+  background: #0e0e1c;
+  color: #00ff00;
+  border: 2px inset #808080;
+  padding: 8px;
+  font-family: 'Courier New', monospace;
+  font-size: 14px;
+  line-height: 1.5;
+}
+#lyrics-input::placeholder { color: #336633; }
+
+#line-list {
+  flex: 1;
+  max-height: 40vh;
+  overflow-y: auto;
+  border: 2px inset #808080;
+  background: rgba(0,0,20,0.5);
+  padding: 3px;
+}
+.line-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 6px;
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+.line-item:hover { background: rgba(0,100,200,0.15); border-color: #335; }
+.line-item.selected { background: rgba(0,100,255,0.2); border-color: #00ffff; }
+.line-num {
+  color: #555;
+  font-family: 'Courier New', monospace;
+  font-size: 11px;
+  width: 22px;
+  text-align: right;
+  flex-shrink: 0;
+}
+.line-text {
+  flex: 1;
+  color: #bbb;
+  font-size: 13px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  min-width: 0;
+}
+.font-select {
+  flex-shrink: 0;
+  background: #1a1a2e;
+  color: #ccc;
+  border: 1px solid #444;
+  padding: 2px 4px;
+  font-size: 12px;
+  cursor: pointer;
+  max-width: 130px;
+}
+
+/* Controls bar */
+.controls-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  padding: 10px;
+  background: rgba(0,0,30,0.5);
+  border: 2px groove #555;
+}
+.controls-bar label {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 8px;
+  color: #888;
+}
+.controls-bar .speed-display {
+  font-family: 'Courier New', monospace;
+  color: #ff00ff;
+  font-size: 13px;
+  min-width: 32px;
+}
+#start-btn {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 11px;
+  padding: 12px 22px;
+  background: linear-gradient(180deg, #ff00ff, #aa00aa);
+  color: #fff;
+  border: 3px outset #ff00ff;
+  cursor: pointer;
+  text-shadow: 0 0 8px #fff;
+  align-self: center;
+  margin-top: 4px;
+}
+#start-btn:hover { background: linear-gradient(180deg, #ff33ff, #cc00cc); }
+#start-btn:active { border-style: inset; }
+
+/* Right Panel */
+.right-panel {
+  width: 50%;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  overflow-y: auto;
+}
+.right-panel h2 {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 11px;
+  color: #ff00ff;
+}
+.right-panel h3 {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 9px;
+  color: #888;
+}
+#preview-stage {
+  flex: 1;
+  min-height: 160px;
+  background: #000;
+  border: 3px ridge #555;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  overflow: hidden;
+}
+#preview-text {
+  font-size: clamp(18px, 3vw, 42px);
+  text-align: center;
+  transition: opacity 0.25s ease;
+  word-break: break-word;
+  max-width: 100%;
+}
+#font-thumbnails {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 6px;
+}
+.thumb {
+  background: #000;
+  border: 2px solid #333;
+  padding: 6px 4px 4px;
+  text-align: center;
+  cursor: pointer;
+  transition: border-color 0.2s, transform 0.15s;
+  border-radius: 3px;
+  overflow: hidden;
+}
+.thumb:hover { border-color: #888; transform: scale(1.04); }
+.thumb.active { border-color: #ff00ff; box-shadow: 0 0 8px rgba(255,0,255,0.4); }
+.thumb-label {
+  display: block;
+  color: #888;
+  font-size: 7px;
+  font-family: 'Press Start 2P', monospace;
+  margin-top: 4px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.thumb-preview {
+  font-size: 18px;
+  line-height: 1.3;
+  display: inline-block;
+  pointer-events: none;
+}
+
+/* Stats & footer */
+.stats-bar {
+  font-family: 'Courier New', monospace;
+  font-size: 11px;
+  color: #666;
+  padding: 4px 0;
+}
+.footer-90s {
+  position: relative; z-index: 2;
+  text-align: center;
+  padding: 8px;
+  border-top: 2px solid #333;
+  font-size: 10px;
+  color: #555;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 20px;
+}
+.visitor-counter {
+  font-family: 'Courier New', monospace;
+  background: #000;
+  border: 2px inset #808080;
+  padding: 2px 8px;
+  color: #0f0;
+  display: inline-block;
+  letter-spacing: 2px;
+}
+.construction {
+  color: #ffff00;
+  animation: blink 1s step-start infinite;
+}
+@keyframes blink { 50% { opacity: 0; } }
+
+/* ============ PERFORMANCE MODE ============ */
+#performance-mode {
+  position: fixed;
+  top: 0; left: 0;
+  width: 100vw; height: 100vh;
+  background: #000;
+  display: flex;
+  flex-direction: column;
+  z-index: 1000;
+}
+#perf-stars {
+  position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+  pointer-events: none; opacity: 0.3;
+}
+#stage {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 30px 40px;
+  position: relative;
+  z-index: 1;
+  overflow: hidden;
+}
+#lyric-display {
+  text-align: center;
+  word-break: break-word;
+  line-height: 1.15;
+  transition: opacity 0.3s ease;
+  user-select: none;
+  max-width: 92vw;
+}
+
+/* Performance controls */
+#performance-controls {
+  position: relative; z-index: 2;
+  padding: 10px 16px 14px;
+  background: rgba(0,0,0,0.92);
+  border-top: 1px solid #333;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+#timeline {
+  display: flex;
+  gap: 2px;
+  height: 8px;
+}
+.tl-seg {
+  flex: 1;
+  background: #222;
+  border-radius: 4px;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.15s;
+}
+.tl-seg:hover { transform: scaleY(1.6); }
+.tl-seg.passed { background: #444; }
+.tl-seg.active { background: #333; }
+.tl-seg .tl-progress {
+  position: absolute;
+  top: 0; left: 0;
+  height: 100%;
+  background: #00ffff;
+  border-radius: 4px;
+  width: 0;
+}
+.perf-buttons {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.perf-buttons .btn-90s { font-size: 8px; padding: 6px 10px; }
+.perf-buttons .line-counter {
+  font-family: 'Courier New', monospace;
+  color: #888;
+  font-size: 12px;
+  min-width: 60px;
+  text-align: center;
+}
+.perf-buttons .speed-group {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.perf-buttons .speed-group label {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 7px;
+  color: #555;
+}
+.perf-buttons .speed-group .spd {
+  font-family: 'Courier New', monospace;
+  color: #ff00ff;
+  font-size: 12px;
+  min-width: 28px;
+}
+#exit-btn {
+  background: #440000;
+  color: #ff4444;
+  border-color: #660000;
+  margin-left: auto;
+}
+#exit-btn:hover { background: #660000; }
+
+/* ============ RESPONSIVE ============ */
+@media (max-width: 800px) {
+  .main-panel { flex-direction: column; }
+  .left-panel, .right-panel { width: 100%; border-right: none; }
+  .left-panel { border-bottom: 2px solid #333; }
+  #font-thumbnails { grid-template-columns: repeat(4, 1fr); }
+}
+</style>
+</head>
+<body>
+
+<!-- Starfield -->
+<div id="stars"></div>
+
+<!-- ====================== EDIT MODE ====================== -->
+<div id="edit-mode">
+  <header>
+    <h1>&#9733; 90s LYRIC DISPLAY &#9733;</h1>
+    <marquee behavior="scroll" direction="left" scrollamount="3">
+      &#9733; Welcome to the ULTIMATE Lyric Display &#9733; Best viewed in Netscape Navigator 4.0 at 800x600 &#9733; Free Guestbook &#9733; Sign my Guestbook &#9733; You are visitor #001337 &#9733;
+    </marquee>
+  </header>
+
+  <div class="main-panel">
+    <!-- LEFT -->
+    <div class="left-panel">
+      <h2>PASTE YOUR LYRICS</h2>
+      <textarea id="lyrics-input" placeholder="Paste your lyrics here...&#10;Each line becomes a display slide.&#10;&#10;Example:&#10;Never gonna give you up&#10;Never gonna let you down"></textarea>
+
+      <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px;">
+        <h2 style="margin:0;">LINES</h2>
+        <div class="stats-bar">
+          <span id="line-count">0</span> lines &bull; ~<span id="duration">0:00</span> total
+        </div>
+      </div>
+      <div id="line-list" class="panel-inset">
+        <div style="color:#555;padding:16px;text-align:center;font-size:12px;">Enter lyrics above to get started</div>
+      </div>
+
+      <div class="controls-bar">
+        <label>Apply All:</label>
+        <select id="apply-all-select" class="s90"></select>
+        <button class="btn-90s" id="apply-all-btn">Apply</button>
+        <div style="flex-basis:100%;height:0;"></div>
+        <label>Speed:</label>
+        <input type="range" id="speed-slider" min="1" max="10" step="0.5" value="3" style="width:120px;">
+        <span class="speed-display" id="speed-value">3.0s</span>
+      </div>
+
+      <button id="start-btn">&#9654; START PERFORMANCE</button>
+    </div>
+
+    <!-- RIGHT -->
+    <div class="right-panel">
+      <h2>PREVIEW</h2>
+      <div id="preview-stage">
+        <div id="preview-text" style="color:#444;font-size:14px;">Select a line to preview</div>
+      </div>
+
+      <h3>FONT STYLES <span style="color:#555;font-weight:normal;">(click to apply)</span></h3>
+      <div id="font-thumbnails"></div>
+    </div>
+  </div>
+
+  <div class="footer-90s">
+    <span class="construction">&#128679; UNDER CONSTRUCTION &#128679;</span>
+    <span>Visitors: <span class="visitor-counter">001337</span></span>
+    <span style="font-family:'Comic Sans MS',cursive;color:#888;">Made with &#10084; in 1998</span>
+  </div>
+</div>
+
+<!-- ====================== PERFORMANCE MODE ====================== -->
+<div id="performance-mode" class="hidden">
+  <div id="perf-stars"></div>
+  <div id="stage">
+    <div id="lyric-display"></div>
+  </div>
+  <div id="performance-controls">
+    <div id="timeline"></div>
+    <div class="perf-buttons">
+      <button class="btn-90s" id="prev-btn">&#9664; PREV</button>
+      <button class="btn-90s" id="play-btn" style="min-width:80px;">&#9646;&#9646; PAUSE</button>
+      <button class="btn-90s" id="next-btn">NEXT &#9654;</button>
+      <span class="line-counter" id="perf-counter">1 / 1</span>
+      <div class="speed-group">
+        <label>SPD:</label>
+        <input type="range" id="perf-speed" min="1" max="10" step="0.5" value="3" style="width:80px;">
+        <span class="spd" id="perf-speed-val">3.0s</span>
+      </div>
+      <button class="btn-90s" id="exit-btn">&#10005; EXIT</button>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ============================================================
+   STATE
+   ============================================================ */
+const STYLES = [
+  { id:'fire',     emoji:'🔥', name:'Fire Text',  cls:'font-fire' },
+  { id:'electric', emoji:'⚡', name:'Electric',    cls:'font-electric' },
+  { id:'rainbow',  emoji:'🌈', name:'Rainbow',     cls:'font-rainbow' },
+  { id:'chrome',   emoji:'💎', name:'Chrome',      cls:'font-chrome' },
+  { id:'vortex',   emoji:'🌀', name:'Vortex',      cls:'font-vortex' },
+  { id:'glitch',   emoji:'👾', name:'Glitch',      cls:'font-glitch' },
+  { id:'stardust', emoji:'✨', name:'Stardust',    cls:'font-stardust' },
+  { id:'dripping', emoji:'💀', name:'Dripping',    cls:'font-dripping' },
+];
+
+let lines = [];          // { text, style }
+let currentLine = 0;
+let selectedEdit = 0;    // selected line index in editor
+let isPlaying = false;
+let speed = 3000;        // ms
+let timer = null;
+let progressAnim = null;
+let mode = 'edit';
+
+/* ============================================================
+   STARS
+   ============================================================ */
+function makeStars(container, count) {
+  for (let i = 0; i < count; i++) {
+    const s = document.createElement('div');
+    s.className = 'star';
+    s.style.left = Math.random() * 100 + '%';
+    s.style.top  = Math.random() * 100 + '%';
+    const sz = Math.random() * 2 + 0.5;
+    s.style.width = s.style.height = sz + 'px';
+    s.style.animationDelay = (Math.random() * 4) + 's';
+    s.style.animationDuration = (2 + Math.random() * 3) + 's';
+    container.appendChild(s);
+  }
+}
+makeStars(document.getElementById('stars'), 180);
+makeStars(document.getElementById('perf-stars'), 120);
+
+/* ============================================================
+   INIT UI
+   ============================================================ */
+// Populate "Apply All" select + font thumbnails
+const applySelect = document.getElementById('apply-all-select');
+const thumbGrid   = document.getElementById('font-thumbnails');
+
+STYLES.forEach(st => {
+  // select option
+  const opt = document.createElement('option');
+  opt.value = st.id;
+  opt.textContent = st.emoji + ' ' + st.name;
+  applySelect.appendChild(opt);
+
+  // thumbnail
+  const thumb = document.createElement('div');
+  thumb.className = 'thumb';
+  thumb.dataset.style = st.id;
+  thumb.innerHTML =
+    '<div class="thumb-preview ' + st.cls + '" data-text="Lyric">Lyric</div>' +
+    '<span class="thumb-label">' + st.emoji + ' ' + st.name + '</span>';
+  thumb.addEventListener('click', () => applyThumbToSelected(st.id));
+  thumbGrid.appendChild(thumb);
+});
+
+/* ============================================================
+   LYRICS PARSING
+   ============================================================ */
+let parseTimer;
+const input = document.getElementById('lyrics-input');
+input.addEventListener('input', () => {
+  clearTimeout(parseTimer);
+  parseTimer = setTimeout(parseLyrics, 250);
+});
+
+function parseLyrics() {
+  const raw = input.value.split('\n').filter(l => l.trim().length > 0);
+  const oldMap = {};
+  lines.forEach(l => { if (!oldMap[l.text]) oldMap[l.text] = l.style; });
+
+  lines = raw.map(t => ({
+    text: t.trim(),
+    style: oldMap[t.trim()] || 'fire'
+  }));
+
+  if (selectedEdit >= lines.length) selectedEdit = Math.max(0, lines.length - 1);
+  renderLineList();
+  updateStats();
+  updatePreview();
+}
+
+/* ============================================================
+   LINE LIST
+   ============================================================ */
+function renderLineList() {
+  const list = document.getElementById('line-list');
+  if (lines.length === 0) {
+    list.innerHTML = '<div style="color:#555;padding:16px;text-align:center;font-size:12px;">Enter lyrics above to get started</div>';
+    return;
+  }
+  list.innerHTML = '';
+  lines.forEach((ln, i) => {
+    const row = document.createElement('div');
+    row.className = 'line-item' + (i === selectedEdit ? ' selected' : '');
+    row.addEventListener('click', (e) => {
+      if (e.target.tagName === 'SELECT') return;
+      selectedEdit = i;
+      renderLineList();
+      updatePreview();
+    });
+
+    const num = document.createElement('span');
+    num.className = 'line-num';
+    num.textContent = i + 1;
+
+    const txt = document.createElement('span');
+    txt.className = 'line-text';
+    txt.textContent = ln.text;
+
+    const sel = document.createElement('select');
+    sel.className = 'font-select';
+    STYLES.forEach(st => {
+      const o = document.createElement('option');
+      o.value = st.id;
+      o.textContent = st.emoji + ' ' + st.name;
+      if (st.id === ln.style) o.selected = true;
+      sel.appendChild(o);
+    });
+    sel.addEventListener('change', () => {
+      lines[i].style = sel.value;
+      updatePreview();
+      highlightThumbs();
+    });
+
+    row.append(num, txt, sel);
+    list.appendChild(row);
+  });
+  highlightThumbs();
+}
+
+function applyThumbToSelected(styleId) {
+  if (lines.length === 0) return;
+  lines[selectedEdit].style = styleId;
+  renderLineList();
+  updatePreview();
+}
+
+function highlightThumbs() {
+  const activeStyle = lines.length > 0 ? lines[selectedEdit].style : null;
+  document.querySelectorAll('.thumb').forEach(t => {
+    t.classList.toggle('active', t.dataset.style === activeStyle);
+  });
+}
+
+/* ============================================================
+   PREVIEW
+   ============================================================ */
+function updatePreview() {
+  const el = document.getElementById('preview-text');
+  if (lines.length === 0) {
+    el.className = '';
+    el.textContent = 'Select a line to preview';
+    el.style.color = '#444';
+    el.style.fontSize = '14px';
+    el.removeAttribute('data-text');
+    return;
+  }
+  const ln = lines[selectedEdit];
+  const st = STYLES.find(s => s.id === ln.style);
+  el.className = st.cls;
+  el.textContent = ln.text;
+  el.setAttribute('data-text', ln.text);
+  el.style.color = '';
+  el.style.fontSize = 'clamp(18px, 3vw, 42px)';
+}
+
+/* ============================================================
+   STATS
+   ============================================================ */
+function updateStats() {
+  document.getElementById('line-count').textContent = lines.length;
+  const totalSec = lines.length * speed / 1000;
+  const m = Math.floor(totalSec / 60);
+  const s = Math.floor(totalSec % 60);
+  document.getElementById('duration').textContent = m + ':' + String(s).padStart(2, '0');
+}
+
+/* ============================================================
+   SPEED
+   ============================================================ */
+function setSpeed(val) {
+  speed = val * 1000;
+  document.getElementById('speed-slider').value = val;
+  document.getElementById('perf-speed').value = val;
+  document.getElementById('speed-value').textContent = val.toFixed(1) + 's';
+  document.getElementById('perf-speed-val').textContent = val.toFixed(1) + 's';
+  updateStats();
+  if (isPlaying) restartTimer();
+}
+document.getElementById('speed-slider').addEventListener('input', e => setSpeed(parseFloat(e.target.value)));
+document.getElementById('perf-speed').addEventListener('input', e => setSpeed(parseFloat(e.target.value)));
+
+/* ============================================================
+   APPLY ALL
+   ============================================================ */
+document.getElementById('apply-all-btn').addEventListener('click', () => {
+  const styleId = applySelect.value;
+  lines.forEach(l => l.style = styleId);
+  renderLineList();
+  updatePreview();
+});
+
+/* ============================================================
+   PERFORMANCE MODE
+   ============================================================ */
+function enterPerformance() {
+  if (lines.length === 0) { alert('Enter some lyrics first!'); return; }
+  mode = 'performance';
+  currentLine = 0;
+  document.getElementById('edit-mode').classList.add('hidden');
+  document.getElementById('performance-mode').classList.remove('hidden');
+  buildTimeline();
+  showLine(currentLine, true);
+  play();
+}
+
+function exitPerformance() {
+  mode = 'edit';
+  pause();
+  document.getElementById('performance-mode').classList.add('hidden');
+  document.getElementById('edit-mode').classList.remove('hidden');
+}
+
+document.getElementById('start-btn').addEventListener('click', enterPerformance);
+document.getElementById('exit-btn').addEventListener('click', exitPerformance);
+
+/* ============================================================
+   DISPLAY LINE
+   ============================================================ */
+function showLine(index, instant) {
+  const el = document.getElementById('lyric-display');
+  if (instant) {
+    renderLyric(el, index);
+    fitText(el);
+    updateTimeline();
+    updateCounter();
+    if (isPlaying) startProgress();
+    return;
+  }
+  // crossfade
+  el.style.opacity = '0';
+  setTimeout(() => {
+    renderLyric(el, index);
+    fitText(el);
+    el.style.opacity = '1';
+    updateTimeline();
+    updateCounter();
+    if (isPlaying) startProgress();
+  }, 300);
+}
+
+function renderLyric(el, index) {
+  const ln = lines[index];
+  const st = STYLES.find(s => s.id === ln.style);
+  el.className = st.cls;
+  el.textContent = ln.text;
+  el.setAttribute('data-text', ln.text);
+}
+
+function fitText(el) {
+  const maxW = window.innerWidth * 0.88;
+  const maxH = window.innerHeight * 0.55;
+  let lo = 24, hi = 220;
+  el.style.fontSize = hi + 'px';
+  while (lo < hi - 1) {
+    const mid = Math.floor((lo + hi) / 2);
+    el.style.fontSize = mid + 'px';
+    if (el.scrollWidth <= maxW && el.scrollHeight <= maxH) lo = mid;
+    else hi = mid;
+  }
+  el.style.fontSize = lo + 'px';
+}
+
+function updateCounter() {
+  document.getElementById('perf-counter').textContent = (currentLine + 1) + ' / ' + lines.length;
+}
+
+/* ============================================================
+   TIMELINE
+   ============================================================ */
+function buildTimeline() {
+  const tl = document.getElementById('timeline');
+  tl.innerHTML = '';
+  lines.forEach((_, i) => {
+    const seg = document.createElement('div');
+    seg.className = 'tl-seg';
+    seg.innerHTML = '<div class="tl-progress"></div>';
+    seg.addEventListener('click', () => jumpTo(i));
+    tl.appendChild(seg);
+  });
+}
+
+function updateTimeline() {
+  document.querySelectorAll('.tl-seg').forEach((seg, i) => {
+    seg.classList.toggle('passed', i < currentLine);
+    seg.classList.toggle('active', i === currentLine);
+    const bar = seg.querySelector('.tl-progress');
+    if (i < currentLine) bar.style.width = '100%';
+    else if (i > currentLine) { bar.style.transition = 'none'; bar.style.width = '0'; }
+  });
+}
+
+function startProgress() {
+  const segs = document.querySelectorAll('.tl-seg');
+  if (!segs[currentLine]) return;
+  const bar = segs[currentLine].querySelector('.tl-progress');
+  bar.style.transition = 'none';
+  bar.style.width = '0';
+  void bar.offsetWidth; // force reflow
+  bar.style.transition = 'width ' + speed + 'ms linear';
+  bar.style.width = '100%';
+}
+
+function stopProgress() {
+  const segs = document.querySelectorAll('.tl-seg');
+  if (!segs[currentLine]) return;
+  const bar = segs[currentLine].querySelector('.tl-progress');
+  const w = bar.getBoundingClientRect().width;
+  const pw = bar.parentElement.getBoundingClientRect().width;
+  bar.style.transition = 'none';
+  bar.style.width = (pw > 0 ? (w / pw) * 100 : 0) + '%';
+}
+
+/* ============================================================
+   TIMER
+   ============================================================ */
+function play() {
+  isPlaying = true;
+  document.getElementById('play-btn').innerHTML = '&#9646;&#9646; PAUSE';
+  restartTimer();
+  startProgress();
+}
+
+function pause() {
+  isPlaying = false;
+  document.getElementById('play-btn').innerHTML = '&#9654; PLAY';
+  clearInterval(timer);
+  timer = null;
+  stopProgress();
+}
+
+function togglePlay() { isPlaying ? pause() : play(); }
+
+function restartTimer() {
+  clearInterval(timer);
+  timer = setInterval(advance, speed);
+}
+
+function advance() {
+  if (currentLine < lines.length - 1) {
+    currentLine++;
+    showLine(currentLine, false);
+  } else {
+    pause();
+  }
+}
+
+function jumpTo(i) {
+  if (i < 0 || i >= lines.length) return;
+  currentLine = i;
+  showLine(i, false);
+  if (isPlaying) restartTimer();
+}
+
+function prevLine() { jumpTo(currentLine - 1); }
+function nextLine() {
+  if (currentLine < lines.length - 1) jumpTo(currentLine + 1);
+}
+
+document.getElementById('play-btn').addEventListener('click', togglePlay);
+document.getElementById('prev-btn').addEventListener('click', prevLine);
+document.getElementById('next-btn').addEventListener('click', nextLine);
+
+/* ============================================================
+   KEYBOARD
+   ============================================================ */
+document.addEventListener('keydown', e => {
+  if (mode !== 'performance') return;
+  switch (e.key) {
+    case ' ':      e.preventDefault(); togglePlay(); break;
+    case 'ArrowLeft':  prevLine(); break;
+    case 'ArrowRight': nextLine(); break;
+    case 'Escape':     exitPerformance(); break;
+  }
+});
+
+/* ============================================================
+   WINDOW RESIZE (refit text)
+   ============================================================ */
+let resizeTimer;
+window.addEventListener('resize', () => {
+  if (mode !== 'performance') return;
+  clearTimeout(resizeTimer);
+  resizeTimer = setTimeout(() => fitText(document.getElementById('lyric-display')), 150);
+});
+</script>
+</body>
+</html>
